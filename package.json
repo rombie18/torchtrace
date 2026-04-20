@@ -1,0 +1,80 @@
+{
+  "name": "torchtrace",
+  "displayName": "TorchTrace",
+  "description": "A minimalist VS Code sidebar for visualizing PyTorch autograd graphs in Mermaid.",
+  "version": "0.0.1",
+  "publisher": "torchtrace",
+  "engines": {
+    "vscode": "^1.77.0"
+  },
+  "categories": [
+    "Visualization",
+    "Debuggers"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "torchtrace",
+          "title": "TorchTrace",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "torchtrace": [
+        {
+          "id": "torchtrace.graphView",
+          "name": "Tensor Graph",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "torchtrace.captureGraph",
+        "title": "TorchTrace: Capture Tensor Graph"
+      },
+      {
+        "command": "torchtrace.refreshGraph",
+        "title": "TorchTrace: Refresh Tensor Graph"
+      },
+      {
+        "command": "torchtrace.clearGraph",
+        "title": "TorchTrace: Clear Tensor Graph"
+      }
+    ],
+    "configuration": {
+      "title": "TorchTrace",
+      "properties": {
+        "torchtrace.autoRefreshOnSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh the graph when the selected Python line changes."
+        },
+        "torchtrace.maxTraversalDepth": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Maximum autograd traversal depth captured from the selected tensor."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "@types/vscode": "^1.77.0",
+    "esbuild": "^0.25.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "mermaid": "^11.6.0"
+  }
+}

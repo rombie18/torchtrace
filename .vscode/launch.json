@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "TorchTrace: Run Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/out/**/*.js"
+      ],
+      "preLaunchTask": "npm: build"
+    },
+    {
+      "name": "TorchTrace Example: Python",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/examples/minimal_autograd.py",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}{
+  "version": "0.1.0",
+  "configurations": [{
+    "name": "Launch Extension",
+    "type": "extensionHost",
+    "request": "launch",
+    "runtimeExecutable": "${execPath}",
+    "args": ["--extensionDevelopmentPath=${workspaceRoot}"]
+  }]
+}
